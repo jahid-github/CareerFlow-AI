@@ -1,0 +1,15 @@
+# Proposed dependencies for implementation phases (not installed or pinned yet).
+# Pin tested versions as each phase becomes operational.
+langgraph
+ollama
+pydantic
+PyYAML
+httpx
+playwright
+python-docx
+Jinja2
+pypdf
+streamlit
+python-dotenv
+APScheduler
+pytest

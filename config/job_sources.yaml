@@ -1,0 +1,20 @@
+# Enable a source only after confirming the permitted access method.
+sources:
+  - name: Work in Finland
+    url: https://www.workinfinland.com/en/open-jobs/
+    enabled: false
+    access_method: pending_review
+  - name: Duunitori
+    url: https://duunitori.fi/
+    enabled: false
+    access_method: pending_review
+  - name: Jobly
+    url: https://www.jobly.fi/
+    enabled: false
+    access_method: pending_review
+  - name: Employer career pages
+    enabled: false
+    access_method: approved_allowlist
+  - name: Manual advertisement import
+    enabled: true
+    access_method: user_supplied_text_or_url

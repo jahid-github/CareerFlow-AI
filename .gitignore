@@ -1,0 +1,41 @@
+# credentials and local config
+.env
+.env.*
+!.env.example
+*.local.yaml
+*.local.json
+*.pem
+*.key
+credentials*.json
+token.json
+tokens.json
+# Private user and application data (never commit)
+runtime_data/
+private/
+applications/
+outputs/
+logs/
+artifacts/
+master_cv*
+linkedin_export*
+browser_state/
+*.sqlite
+*.sqlite3
+*.db
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+dist/
+build/
+*.egg-info/
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,26 @@
+# Example non-personal initial preferences; override in ignored local config.
+country: Finland
+job_types:
+  - entry_level
+  - junior
+  - trainee
+  - internship
+  - thesis_worker
+  - graduate_programme
+career_fields:
+  - cybersecurity
+  - cloud_engineering
+  - network_engineering
+  - ICT_automation
+  - industrial_automation
+  - robotics
+  - artificial_intelligence
+  - machine_learning
+  - data_engineering
+  - IT_support
+exclude_senior_only: true
+languages: [English, Finnish]
+matching:
+  require_verified_mandatory_eligibility: true
+  uncertain_eligibility: review_required
+  score_is_hiring_probability: false

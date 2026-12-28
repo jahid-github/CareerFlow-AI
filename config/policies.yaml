@@ -1,0 +1,12 @@
+# Initial safety defaults; implementation must enforce these before any live action.
+dry_run: true
+require_per_application_approval: true
+allow_live_submission: false
+allow_live_email_send: false
+allow_remote_ai_with_private_data: false
+require_verified_claims: true
+require_document_validation: true
+respect_source_access_rules: true
+max_ai_concurrency: 1
+max_retry_attempts: 2
+data_directory: runtime_data
