@@ -10,3 +10,9 @@ respect_source_access_rules: true
 max_ai_concurrency: 1
 max_retry_attempts: 2
 data_directory: runtime_data
+
+# Optional MCP integration is disabled until implementations and permissions pass review.
+mcp_enabled: false
+mcp_default_deny: true
+mcp_allow_remote_with_private_data: false
+mcp_allow_unapproved_side_effects: false

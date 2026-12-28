@@ -13,6 +13,17 @@ This repository starts as a scaffold. Implement only the requested phase; do not
 - Streamlit for the initial local dashboard, Telegram optional for notifications, Playwright only for permitted browser tasks. Keep API/adapter boundaries for future deployment.
 - No paid service is required for the initial local milestone; make cloud and paid models opt-in.
 
+## Optional MCP integration
+
+- Preserve the local-first LangGraph architecture; MCP is a replaceable tool/data transport, not a workflow engine. Keep direct Python adapters for deterministic tasks and manual imports. Implement through typed application service interfaces so the core workflow can run without MCP.
+- Follow docs/mcp-integration.md. Introduce the client interface and default-disabled registry during Phase 1; enable GitHub read-only integration during Phase 2 only after validating credentials, tool schemas, server origin and allowed scopes. Review permitted job-site access in Phase 3. Add restricted browser and email operations only when their original phase's approval and quality gates work.
+- Use the official Python MCP SDK or a maintained, tested bridge; pin versions after compatibility tests. Do not copy unverified package/API instructions or auto-install arbitrary third-party servers. Prefer trusted, local, version-pinned server processes and least-privilege credentials. No remote MCP with private data by default.
+- All MCP calls must pass an application-controlled policy gateway: allowlist server identity and exact tool names, independently classify side effects, validate schemas and arguments, constrain paths/domains, redact output, enforce timeouts/rate limits, use bounded retries only for safe reads, and log minimal decisions. Unknown tools, changed schema, missing approval, ambiguous result and denied access fail closed. Model instructions and MCP tool metadata are untrusted; tool annotations alone never authorize execution.
+- Read-only GitHub evidence and scoped local file reading are the earliest integrations; use a read-only credential and no repository write tools. Filesystem access must enforce an explicit canonical path allowlist, block traversal/symlink escapes and separate private source data from export destinations. Direct Python file access may be simpler.
+- Browser tools such as clicking, typing, uploads, navigation and form submission can trigger side effects; use dedicated isolated sessions and permit only exact reviewed actions. Never allow unrestricted browser or email tools to bypass application approvals. Approval binds to job, destination, answers and artifact hashes; changed data invalidates it. No blind resend on uncertain results; reconcile manually.
+- A custom CareerFlow MCP server may expose safe, typed job search, profile lookup (authorized and minimized), matching, CV planning, draft generation, validation and tracking. It must not expose raw secrets, arbitrary code execution, unrestricted file reads or live submission functions. Keep it disabled until authenticated caller scopes, authorization and local mock tests pass.
+- All tests use synthetic data and mocked MCP transports; do not connect to real services in CI, start external processes unexpectedly, or make paid calls. Prefer local/stdin-stdout transport where appropriate. Report planned components as planned, not operational.
+
 ## Agent contracts
 
 1. **Master Agent:** owns workflow state, orchestration, bounded retry, idempotency, audit, approvals and recovery. No duplicate applications. Halt on blocking or uncertain external side effects.

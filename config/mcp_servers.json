@@ -1,0 +1,83 @@
+{
+  "enabled": false,
+  "default_deny": true,
+  "allow_remote_private_data": false,
+  "servers": [
+    {
+      "id": "github",
+      "enabled": false,
+      "implementation": "official GitHub MCP server",
+      "transport": "local_preferred",
+      "source": "https://github.com/github/github-mcp-server",
+      "intended_capabilities": [
+        "read_repository_evidence"
+      ],
+      "allowed_external_tools": [],
+      "allow_side_effects": false
+    },
+    {
+      "id": "playwright",
+      "enabled": false,
+      "implementation": "official Playwright MCP server",
+      "transport": "local_preferred",
+      "source": "https://github.com/microsoft/playwright-mcp",
+      "intended_capabilities": [
+        "inspect_permitted_job_pages",
+        "prepare_approved_forms"
+      ],
+      "allowed_external_tools": [],
+      "allow_side_effects": false
+    },
+    {
+      "id": "filesystem",
+      "enabled": false,
+      "implementation": "restricted local adapter or reviewed MCP server",
+      "transport": "local_preferred",
+      "source": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+      "intended_capabilities": [
+        "read_authorized_profile_files"
+      ],
+      "allowed_external_tools": [],
+      "allow_side_effects": false
+    },
+    {
+      "id": "gmail",
+      "enabled": false,
+      "implementation": "authorized API adapter or reviewed MCP server",
+      "transport": "not_selected",
+      "intended_capabilities": [
+        "read_authorized_recruiter_replies",
+        "prepare_drafts"
+      ],
+      "allowed_external_tools": [],
+      "allow_side_effects": false
+    },
+    {
+      "id": "google_drive",
+      "enabled": false,
+      "implementation": "authorized API adapter or reviewed MCP server",
+      "transport": "not_selected",
+      "intended_capabilities": [
+        "read_authorized_documents"
+      ],
+      "allowed_external_tools": [],
+      "allow_side_effects": false
+    },
+    {
+      "id": "careerflow",
+      "enabled": false,
+      "implementation": "future custom local CareerFlow MCP server",
+      "transport": "local_preferred",
+      "intended_capabilities": [
+        "search_jobs",
+        "match_jobs",
+        "plan_cv",
+        "prepare_documents",
+        "validate_package",
+        "view_application_status"
+      ],
+      "allowed_external_tools": [],
+      "allow_side_effects": false
+    }
+  ]
+}

@@ -32,6 +32,14 @@ flowchart TD
     T --> M
 ```
 
+## MCP integration layer (planned)
+
+CareerFlow AI will support an optional, local-first Model Context Protocol (MCP) tool layer. LangGraph remains the workflow orchestrator, Ollama supplies reasoning, and deterministic Python remains the preferred execution method for stable operations. MCP is an adapter boundary, not a replacement for the agents or their approval policies.
+
+Initial integrations: official GitHub MCP (read-only profile evidence), Playwright MCP (permitted browser inspection and later approved form workflows), restricted filesystem access, and authorized email/Drive adapters where useful. A custom CareerFlow MCP server may later expose validated job discovery, matching, CV planning and tracking operations to compatible clients. All MCP servers start disabled; no credentials or real user records belong in this repository.
+
+See [MCP architecture and rollout](docs/mcp-integration.md), [MCP server configuration](config/mcp_servers.json) and [MCP adapter contracts](integrations/mcp/README.md).
+
 ## Principles
 
 - One verified, continuously updated career knowledge base; a unique CV structure and cover letter per job.
@@ -42,7 +50,7 @@ flowchart TD
 
 ## Planned technology
 
-Python 3.11+, LangGraph, Ollama (local Qwen model), Playwright, SQLite, python-docx, Jinja2, LibreOffice, Pydantic, Streamlit, Telegram and Gmail integrations. Start locally with free tools; cloud deployment is optional.
+Python 3.11+, LangGraph, optional MCP Python SDK, Ollama (local Qwen model), Playwright, SQLite, python-docx, Jinja2, LibreOffice, Pydantic, Streamlit, Telegram and Gmail integrations. Start locally with free tools; cloud deployment is optional.
 
 ## Repository navigation
 
@@ -53,6 +61,7 @@ Python 3.11+, LangGraph, Ollama (local Qwen model), Playwright, SQLite, python-d
 | `knowledge_base/` | Evidence-backed career profile specifications |
 | `workflows/` | Workflow contracts and orchestration |
 | `integrations/` | Authorized source and delivery adapters |
+| `integrations/mcp/` | Optional MCP client, registry, server adapters and gateway contracts |
 | `document_engine/` | Dynamic document planning, rendering and validation |
 | `database/` | Storage and schema design |
 | `dashboard/` | User review, tracking and approval |

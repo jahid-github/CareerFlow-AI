@@ -6,7 +6,7 @@
 - Orchestration: LangGraph master workflow, typed shared state and persistent checkpoints.
 - Intelligence: common local Ollama adapter; semantic matching and evidence-backed generation.
 - Deterministic services: eligibility, filtering, source normalization, validation and document rendering.
-- Integration: authorized data sources; manual imports first; Playwright and email only for approved paths.
+- Integration: authorized data sources; manual imports first; direct adapters and optional MCP client behind a shared policy gateway. Playwright and email only for approved paths.
 - Persistence: SQLite and private filesystem for dated source snapshots and per-job application artifacts.
 
 ## Data flow
@@ -28,9 +28,26 @@ flowchart TD
   X --> T[(Receipts and tracking)]
 ```
 
+## Optional MCP tool layer
+
+```mermaid
+flowchart TD
+  A[LangGraph agents] --> S[Typed service interfaces]
+  S --> G[Application policy gateway]
+  G --> D[Deterministic Python adapters]
+  G --> M[MCP client and server registry]
+  M --> R[GitHub read-only adapter]
+  M --> F[Restricted local filesystem]
+  M --> P[Playwright permitted browser tasks]
+  M --> E[Authorized email and Drive adapters]
+  C[Optional custom CareerFlow MCP server] --> S
+```
+
+All external reads and writes remain subject to source authorization, least privilege and application-controlled approval. MCP server and tool metadata cannot override these constraints. The registry is initially disabled and discloses no personal directory paths or credentials. See [MCP integration](mcp-integration.md).
+
 ## Performance strategy
 
-Use source fingerprints to skip unchanged inputs, deterministic filters before model calls, shared model inference, cached structured analyses and model-output validation. Default max AI concurrency is 1 for memory-constrained local machines. Benchmark before increasing concurrency. No assumed throughput or hiring probabilities.
+Use source fingerprints to skip unchanged inputs, deterministic filters before model calls, shared model inference, cached structured analyses and model-output validation. Default max AI concurrency is 1 for memory-constrained local machines. Benchmark before increasing concurrency. No assumed throughput or hiring probabilities. Keep deterministic operations direct; use MCP where integration reuse or flexible tool selection provides value. Limit tool listings, cache safe read results and avoid repeated model-driven browser calls.
 
 ## Deployment
 
