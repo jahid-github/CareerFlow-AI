@@ -47,3 +47,7 @@ For each call, authenticate and authorize the caller; check server identity and 
 - [MCP documentation](https://modelcontextprotocol.io/)
 - [Official Python SDK](https://github.com/modelcontextprotocol/python-sdk)
 - [MCP reference servers](https://github.com/modelcontextprotocol/servers)
+
+## Weekly history gate
+
+MCP adapters and direct adapters obey the same weekly application batch and independent history verification gates. The final history decision and transactional reservation must happen before any approved external side effect. MCP tool calls cannot bypass prior-application checks, weekly window or per-application approval. See [weekly application policy](weekly-application-policy.md).

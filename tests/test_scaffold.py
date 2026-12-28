@@ -10,7 +10,7 @@ class ScaffoldTests(unittest.TestCase):
     def test_required_agent_packages(self):
         names = ("master_agent", "profile_agent", "discovery_agent", "matching_agent",
                  "cv_agent", "cover_letter_agent", "application_agent", "quality_agent",
-                 "tracking_agent")
+                 "tracking_agent", "history_verification_agent")
         for name in names:
             with self.subTest(agent=name):
                 self.assertTrue((ROOT / "agents" / name / "__init__.py").is_file())
@@ -38,6 +38,22 @@ class ScaffoldTests(unittest.TestCase):
                 self.assertTrue((ROOT / "integrations/mcp/servers" / server["id"] / "README.md").is_file())
         for component in ("client", "registry", "gateway"):
             self.assertTrue((ROOT / "integrations/mcp" / component / "README.md").is_file())
+
+    def test_weekly_history_requirements(self):
+        schedule = json.loads((ROOT / "config/weekly_application.json").read_text(encoding="utf-8"))
+        self.assertFalse(schedule["schedule_enabled"])
+        self.assertIsNone(schedule["weekday"])
+        self.assertIsNone(schedule["local_time"])
+        self.assertEqual(schedule["cadence"], "weekly")
+        self.assertEqual(schedule["mode"], "batch")
+        self.assertEqual(schedule["max_batches_per_local_week"], 1)
+        self.assertTrue(schedule["require_history_check_before_drafting"])
+        self.assertTrue(schedule["require_history_recheck_before_submission"])
+        self.assertTrue(schedule["block_previously_submitted_across_all_weeks"])
+        self.assertTrue(schedule["require_approval_per_vacancy"])
+        self.assertEqual(schedule["uncertain_submission_outcome"], "manual_reconciliation")
+        self.assertFalse(schedule["submit_outside_configured_batch"])
+        self.assertTrue((ROOT / "docs/weekly-application-policy.md").is_file())
 
 
 if __name__ == "__main__":

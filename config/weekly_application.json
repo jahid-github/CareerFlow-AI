@@ -1,0 +1,21 @@
+{
+  "schedule_enabled": false,
+  "cadence": "weekly",
+  "mode": "batch",
+  "timezone": "Europe/Helsinki",
+  "weekday": null,
+  "local_time": null,
+  "max_batches_per_local_week": 1,
+  "max_new_vacancies_per_batch": null,
+  "discovery_can_run_between_batches": true,
+  "require_approval_per_vacancy": true,
+  "require_history_check_before_drafting": true,
+  "require_history_recheck_before_submission": true,
+  "block_previously_submitted_across_all_weeks": true,
+  "ambiguous_identity": "manual_review",
+  "incomplete_history": "manual_review",
+  "uncertain_submission_outcome": "manual_reconciliation",
+  "resume_same_weekly_batch": true,
+  "deadline_before_next_batch": "notify_user",
+  "submit_outside_configured_batch": false
+}

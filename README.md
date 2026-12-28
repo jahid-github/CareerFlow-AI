@@ -21,16 +21,29 @@ flowchart TD
     P --> K[Verified Career Knowledge Base]
     K --> J[Job Matching Agent]
     D --> J
-    J --> C[Dynamic CV Agent]
-    J --> L[Cover Letter Agent]
+    J --> R[Application History Verification Agent]
+    R -->|New vacancy in weekly batch| C[Dynamic CV Agent]
+    R -->|New vacancy in weekly batch| L[Cover Letter Agent]
+    R -->|Already applied or uncertain| S[Skip or manual review]
     C --> Q[Quality and Compliance Agent]
     L --> Q
     Q --> H{Explicit user approval}
-    H -->|Approved package| A[Application Execution Agent]
+    H -->|Approved package| B[Final history and weekly batch check]
+    B -->|Clear| A[Application Execution Agent]
+    B -->|Duplicate or uncertain| S
     H -->|Revise| C
     A --> T[Tracking and Follow-up Agent]
     T --> M
+    T --> R
 ```
+
+## Weekly applications and duplicate prevention (planned)
+
+The job discovery and profile agents may refresh throughout the week. Application preparation/submission is organized into **one batch per calendar week** in the configured timezone (multiple new suitable vacancies may be included in the batch).
+
+The Application History Verification Agent must check the complete application history, including imported manual applications, before generating documents and again immediately before an approved submission. Previously submitted vacancies are skipped permanently, even if rediscovered on another site or in a later week. Different confirmed requisitions from the same employer remain eligible. Ambiguous history and uncertain submission receipts require manual review; no blind retries.
+
+See [weekly application and history policy](docs/weekly-application-policy.md) and [schedule configuration](config/weekly_application.json). The weekday and time are deliberately unset; no automatic schedule or live submission is enabled.
 
 ## MCP integration layer (planned)
 
@@ -57,7 +70,7 @@ Python 3.11+, LangGraph, optional MCP Python SDK, Ollama (local Qwen model), Pla
 | Folder | Purpose |
 | --- | --- |
 | `config/` | Example preferences, job sources and policies |
-| `agents/` | Nine specialized and orchestration agent modules |
+| `agents/` | Ten specialized and orchestration agent modules |
 | `knowledge_base/` | Evidence-backed career profile specifications |
 | `workflows/` | Workflow contracts and orchestration |
 | `integrations/` | Authorized source and delivery adapters |

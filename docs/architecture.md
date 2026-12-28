@@ -18,15 +18,27 @@ flowchart TD
   J[Authorized job sources] --> D[Normalize, deduplicate, check active]
   D --> M[Eligibility and matching]
   K --> M
-  M --> C[Job-specific CV section planning]
-  M --> L[Letter and answers]
+  M --> W[Weekly batch controller]
+  W --> I[Application History Verification Agent]
+  DB[(Application history and aliases)] --> I
+  I -->|New eligible| C[Job-specific CV section planning]
+  I -->|New eligible| L[Letter and answers]
+  I -->|Already applied or uncertain| SK[Skip or review]
   C --> V[Render and validate]
   L --> V
   V --> H{User approval}
   H -->|Revise| C
-  H -->|Approved| X[Permitted application adapter]
+  H -->|Approved| F[Final history check and reservation]
+  DB --> F
+  F -->|Clear and in approved batch| X[Permitted application adapter]
+  F -->|Duplicate or uncertain| SK
   X --> T[(Receipts and tracking)]
+  T --> DB
 ```
+
+## Weekly batching and application identity
+
+The Master Agent allows one logical application batch per configured local ISO week. The schedule has no selected day/time and is disabled by default; discovery and profile refresh can run independently. The independent history agent queries the complete local ledger and imported manual records at shortlist and submission time. Use stable canonical vacancy and employer/requisition keys plus aliases, with transactions enforcing one reservation per canonical vacancy and one batch per local week. Ambiguous identity, unknown delivery, missing history or a changed approval fails closed into review. See [weekly application policy](weekly-application-policy.md).
 
 ## Optional MCP tool layer
 
